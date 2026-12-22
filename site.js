@@ -3,7 +3,7 @@
   var D = JSON.parse(document.getElementById('data').textContent);
   var L = D.lang, EN = L === 'en', T = D.t;
   var ROLES = ['Jungle', 'Mid', 'Top', 'ADC', 'Support'];
-  var state = { season: 'S26', role: 'All', all: false, pool: {} };
+  var state = { season: D.cur, role: 'All', all: false, pool: {} };
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var saved = store('thorongil.pool');
@@ -16,7 +16,7 @@
     var m = {};
     roles.forEach(function (r) {
       seasons.forEach(function (se) {
-        ((D.sheets[r] || {})[se] || []).forEach(function (c) {
+        ((D.games[r] || {})[se] || []).forEach(function (c) {
           var k = c[0] + '|' + r, x = m[k] || (m[k] = { name: c[0], role: r, g: 0, w: 0 });
           x.g += c[1]; x.w += c[2];
         });
@@ -25,12 +25,12 @@
     return Object.keys(m).map(function (k) { return m[k]; });
   }
 
-  var ADVM = D.adv, POOLM = state.pool;
+  var POOLM = state.pool;
 
   function advFor(name, rl, sea){
-    if (sea !== 'S26') return null;
+    var AD = D.adv[sea]; if (!AD) return null;
     var G = 0, K = 0, Dd = 0, A = 0, C = 0, V = 0, GD = 0, GN = 0, one = null, n = 0;
-    rl.forEach(function(r){ var X = ADVM[name + '|' + r]; if (!X) return; n++; one = X; var g = X[0]; G += g; K += X[2] * g; Dd += X[3] * g; A += X[4] * g; C += X[6] * g; V += X[8] * g; if (X[7] !== null) { GD += X[7] * g; GN += g; } });
+    rl.forEach(function(r){ var X = AD[name + '|' + r]; if (!X) return; n++; one = X; var g = X[0]; G += g; K += X[2] * g; Dd += X[3] * g; A += X[4] * g; C += X[6] * g; V += X[8] * g; if (X[7] !== null) { GD += X[7] * g; GN += g; } });
     if (!G) return null;
     if (n === 1) return { k: one[2], d: one[3], a: one[4], kda: one[5], cs: one[6], gd: one[7], vis: one[8] };
     return { k: K / G, d: Dd / G, a: A / G, kda: (K + A) / Math.max(Dd, 1), cs: C / G, gd: GN ? Math.round(GD / GN) : null, vis: V / G };
@@ -55,7 +55,7 @@
     });
   }
   function rows() {
-    var sel = state.season === 'Career' ? ['S24', 'S25', 'S26'] : [state.season];
+    var sel = state.season === 'Career' ? D.seasons : [state.season];
     return buildRows(agg(sel, ROLES), state.role, state.season).map(function (r) { r.bw = r.bwn; return r; });
   }
 

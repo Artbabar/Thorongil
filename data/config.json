@@ -1,0 +1,39 @@
+{
+ "base_url": "https://artbabar.github.io/Thorongil",
+ "accounts": [
+  "Thorongil#G2WIN",
+  "Akhilleus21#GOD"
+ ],
+ "region": "europe",
+ "platform": "euw1",
+ "queues": {
+  "420": "Solo/Duo",
+  "440": "Flex",
+  "400": "Normal Draft",
+  "430": "Normal Blind",
+  "480": "Swiftplay",
+  "490": "Quickplay"
+ },
+ "seasons": [
+  {
+   "id": "S24",
+   "start": "2024-01-10"
+  },
+  {
+   "id": "S25",
+   "start": "2025-01-09"
+  },
+  {
+   "id": "S26",
+   "start": "2026-01-08"
+  }
+ ],
+ "api_from": "S26",
+ "pool": [
+  "Jarvan IV",
+  "Lillia",
+  "Graves",
+  "Viego",
+  "Lee Sin"
+ ]
+}
