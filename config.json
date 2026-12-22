@@ -1,4 +1,10 @@
 {
- "base_url": "",
- "pool": ["Jarvan IV", "Lillia", "Graves", "Viego", "Lee Sin"]
+ "base_url": "https://artbabar.github.io/Thorongil",
+ "pool": [
+  "Jarvan IV",
+  "Lillia",
+  "Graves",
+  "Viego",
+  "Lee Sin"
+ ]
 }
