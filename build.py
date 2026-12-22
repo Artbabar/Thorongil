@@ -243,9 +243,9 @@ def page(L):
     facts = "".join(f'<dt class="m mute">{e(k)}</dt><dd>{e(v)}</dd>' for k, v in t["facts"])
     nav = "".join(f'<a href="#c{i + 1}">{i + 1:02d} {e(x)}</a>' for i, x in enumerate(t["nav"]))
     other = t["other"]
-    canon = f'<link rel="canonical" href="{BASE}/{L}">' if BASE else ""
-    alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}/{x}">' for x in ("fr", "en")) + f'<link rel="alternate" hreflang="x-default" href="{BASE}/">' if BASE else (
-        '<link rel="alternate" hreflang="fr" href="fr"><link rel="alternate" hreflang="en" href="en">')
+    canon = f'<link rel="canonical" href="{BASE}/{L}.html">' if BASE else ""
+    alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}/{x}.html">' for x in ("fr", "en")) + f'<link rel="alternate" hreflang="x-default" href="{BASE}/">' if BASE else (
+        '<link rel="alternate" hreflang="fr" href="fr.html"><link rel="alternate" hreflang="en" href="en.html">')
     payload = {"lang": L, "sheets": D["sheets"], "adv": D["api"]["ADV"], "pool": POOL_DEFAULT,
                "t": {k: t[k] for k in ("career", "all", "champs", "showAll", "gShort", "role", "games")}}
     src_note = t["source"].format(n=S["n"], d=(f'{S["last"][8:]}/{S["last"][5:7]}' if L == "fr" else S["last"]))
@@ -278,7 +278,7 @@ def page(L):
 <nav aria-label="Navigation">{nav}</nav>
 <a href="#c1" class="n logo">THORONGIL</a>
 <div class="right"><span class="mute">Jungle club · S26 · {rk} · {rank["lp"]} LP</span>
-<a class="tab lang" href="{other}" hreflang="{other}" lang="{other}">{other.upper()}</a></div>
+<a class="tab lang" href="{other}.html" hreflang="{other}" lang="{other}">{other.upper()}</a></div>
 </header>
 <main>
 <section id="c1">
@@ -358,7 +358,7 @@ def page(L):
 
 
 def root_index():
-    alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}/{x}">' for x in ("fr", "en")) if BASE else ""
+    alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}/{x}.html">' for x in ("fr", "en")) if BASE else ""
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -369,10 +369,10 @@ def root_index():
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#1B1A18;color:#E4DFD3;font:14px 'IBM Plex Mono',monospace}}a{{color:#E4DFD3;margin:0 12px;letter-spacing:.1em}}</style>
 <script>
-(function(){{try{{var l=(navigator.language||'fr').slice(0,2).toLowerCase();location.replace(l==='fr'?'fr':'en');}}catch(e){{}}}})();
+(function(){{try{{var l=(navigator.language||'fr').slice(0,2).toLowerCase();location.replace(l==='fr'?'fr.html':'en.html');}}catch(e){{}}}})();
 </script>
 </head>
-<body><p>THORONGIL — <a href="fr" hreflang="fr">Français</a> <a href="en" hreflang="en">English</a></p></body>
+<body><p>THORONGIL — <a href="fr.html" hreflang="fr">Français</a> <a href="en.html" hreflang="en">English</a></p></body>
 </html>
 """
 
@@ -380,7 +380,7 @@ def root_index():
 def sitemap():
     if not BASE:
         return None
-    urls = "".join(f'<url><loc>{BASE}/{L}</loc>' + "".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{BASE}/{x}"/>' for x in ("fr", "en")) + '</url>' for L in ("fr", "en"))
+    urls = "".join(f'<url><loc>{BASE}/{L}.html</loc>' + "".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{BASE}/{x}.html"/>' for x in ("fr", "en")) + '</url>' for L in ("fr", "en"))
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>\n'
 
 
